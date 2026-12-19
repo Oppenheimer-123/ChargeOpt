@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ChargeOpt"
+version = "1.0.0"
+authors = [{name = "Zifan Liu"}]
+description = "A lightweight convex optimization toolkit and interactive decision-support application for smart electric vehicle charging."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["cvxpy>=1.9.4,<2", "numpy>=2,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "highspy>=1.14"]
+web = ["streamlit>=1.68,<2", "plotly>=6,<7", "pandas>=2.2.3,<4"]
+
+[tool.setuptools]
+packages = ["chargeopt", "chargeopt_web"]
+
+[tool.setuptools.package-data]
+chargeopt = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

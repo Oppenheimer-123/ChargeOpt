@@ -1,0 +1,35 @@
+name: Test and build
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install and verify the core
+        run: |
+          python -m pip install .
+          python -I -c "import chargeopt, cvxpy; print(cvxpy.installed_solvers())"
+      - name: Install test and web dependencies
+        run: python -m pip install ".[test,web]" build
+      - run: python -m pip check
+      - run: python -m pytest -q
+      - name: Run single-vehicle and fleet examples from the installed package
+        run: |
+          python -I examples/phase4_demo.py
+          python -I examples/phase2_demo.py --solver HIGHS
+      - run: python -m build

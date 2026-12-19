@@ -1,0 +1,5 @@
+ChargeOpt — Intelligent EV Charging Optimization
+Copyright 2026 Zifan Liu
+
+ChargeOpt uses independently developed third-party libraries, including
+CVXPY, Clarabel and HiGHS. See docs/third-party.md in the source distribution.

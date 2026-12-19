@@ -1,0 +1,5 @@
+include README.zh-CN.md
+include .streamlit/config.toml
+recursive-include docs *.md *.png
+recursive-include examples *.py *.csv
+recursive-include tests *.py
